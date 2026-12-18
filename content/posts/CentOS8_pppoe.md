@@ -2,6 +2,8 @@
 title: "CentOS 8 4G模块PPPoE拨号"
 date: 2022-03-09T11:44:50+08:00
 draft: true
+aliases:
+  - /posts/centos8_pppoe_4g/
 tags:
   - Networking
 description: 使用Huawei ME906s 4G模块PPPE拨号上网

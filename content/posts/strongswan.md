@@ -165,14 +165,14 @@ ln -s /etc/letsencrypt/live/你的域名/chain.pem /usr/local/strongswan/etc/swa
 
 PC客户端使用自带的VPN工具连接
 
-![PC1.png](/images/swan/PC1.png)
+![Windows 中添加 IKEv2 VPN 连接的配置界面](/images/swan/PC1.png)
 
-![PC2.png](/images/swan/PC2.png)
+![Windows 中 test VPN 连接已建立](/images/swan/PC2.png)
 
 
 
 手机客户端下载strongswan app
 
-![Phone1.png](/images/swan/Phone1.png)
+![Android strongSwan 客户端的 IKEv2 EAP 连接配置界面](/images/swan/Phone1.png)
 
-![Phone2.png](/images/swan/Phone2.png)
+![Android strongSwan 客户端显示 VPN 已连接](/images/swan/Phone2.png)

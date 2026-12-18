@@ -15,22 +15,22 @@ description:
 
 
 
-<img src="/images/hello-world.jpg" alt="图片宽度50%" style="width:50%" />
+<img src="/images/hello-world.jpg" alt="紫色调森林与人物剪影插画" style="width:50%" />
 
 
 
 ```md
-<img src="/images/hello-world.jpg" alt="图片宽度50%" style="width:50%" />
+<img src="/images/hello-world.jpg" alt="紫色调森林与人物剪影插画" style="width:50%" />
 ```
 
 
 
-![hello-world.jpg](/images/hello-world.jpg)
+![紫色调森林与人物剪影插画](/images/hello-world.jpg)
 
 
 
 ```md
-![hello-world.jpg](/images/hello-world.jpg)
+![紫色调森林与人物剪影插画](/images/hello-world.jpg)
 ```
 
 

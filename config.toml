@@ -34,7 +34,7 @@ enableEmoji = false
 footnoteReturnLinkContents = "↩"
 
 # 是否启用 Git 版本信息
-enableGitInfo = false
+enableGitInfo = true
 
 # 是否生成 robots.txt 文件
 enableRobotsTXT = true
@@ -54,7 +54,6 @@ uglyURLs = false
 
 # 类别
 [taxonomies]
-    category = "categories"
     tag = "tags"
 
 # 修改时间
@@ -116,15 +115,12 @@ uglyURLs = false
     includeNewer = true
     toLower = true
     [[related.indices]]
-        name = "categories"
-        weight = 100
-    [[related.indices]]
         name = "date"
         weight = 10
         pattern = "2006"
     [[related.indices]]
         name = "tags"
-        weight = 80
+        weight = 100
 
 # Atom 文件格式的媒体类型
 [mediaTypes."application/atom+xml"]
@@ -1099,9 +1095,9 @@ uglyURLs = false
     #      的优先级高于此处
 
     # 仓库地址
-    repoURL = "https://github.com/ikuriko/ikuriko.github.io"
+    repoURL = "https://github.com/iKuriko/site-file"
     # 编辑地址
-    repoEditURL = ""
+    repoEditURL = "https://github.com/iKuriko/site-file/edit/main"
 
     # Git 的图标
     gitIcon = "code-branch"

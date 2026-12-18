@@ -2,6 +2,10 @@
 title: "CentOS 磁盘热添加"
 date: 2021-11-01T17:41:41+08:00
 draft: true
+aliases:
+  - /posts/linux_hot_add_disk/
+  - /posts/linux_hot_add_hard_disk/
+  - /posts/linux_hot_addition_disk/
 tags:
   - LinuxOps
 description: 安装了 CentOS Linux 发行版的服务器正在运行，并且无法进行关机操作时，下面的命令可以扫描到新插入的硬盘

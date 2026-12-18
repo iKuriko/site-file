@@ -101,7 +101,7 @@ ip netns exec netns1 ip link set veth0 up
 
 连接两个网络命名空间的简单解决方案是使用一对 veth 接口，veth pair(一对虚拟网口)
 
-![ns1.jpg](/images/ns/ns1.png)
+![两个网络命名空间通过一对 veth 设备直接连接](/images/ns/ns1.png)
 
 
 
@@ -144,7 +144,7 @@ ip netns exec ns2 ip link set dev veth1 up
 
 当必须连接两个以上的网络命名空间（Netns或KVM或LXC实例）时，应使用虚拟交换机。Linux 提供了众所周知的Linux 网桥作为一种解决方案
 
-![ns2.jpg](/images/ns/ns2.png)
+![两个网络命名空间通过两对 veth 设备接入 Linux Bridge](/images/ns/ns2.png)
 
 
 
@@ -231,7 +231,7 @@ ip link set dev br-verh1 up
 
 另一种解决方案是使用 openvswitch 而不是旧的 Linux bridge。配置与 Linux bridge 相同
 
-![ns3.jpg](/images/ns/ns3.png)
+![两个网络命名空间通过两对 veth 设备接入 Open vSwitch](/images/ns/ns3.png)
 
 使用 ovs 和 2 个 veth pair 连接 namespaces
 
@@ -310,7 +310,7 @@ ip link set dev ovs-veth1 up
 
 另一种解决方案是使用 openvswitch 并利用 openvswitch 内部端口。这避免了必须在所有其他解决方案中使用的veth pair 的使用
 
-![ns4.jpg](/images/ns/ns4.png)
+![两个网络命名空间通过 OVS 内部端口接入 Open vSwitch](/images/ns/ns4.png)
 
 使用 openvswtich 和 2 个 openvswitch  端口连接 namespaces
 

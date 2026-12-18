@@ -43,11 +43,19 @@ dnf config-manager --set-enabled powertools
 ```
 安装 GCC、Make 等开发工具套件 
 ```bash
-dnf groupinstall -y "Development Tools" # 4. 安装 RPM 构建相关工具 dnf install -y rpm-build rpmdevtools
+dnf groupinstall -y "Development Tools" 
+```
+安装 RPM 构建相关工具 
+```bash
+dnf install -y rpm-build rpmdevtools
 ```
 验证基础编译工具链版本：
 ```bash
-gcc --version make --version rpmbuild --version
+gcc --version
+
+make --version
+
+rpmbuild --version
 ```
 ------
 
@@ -55,7 +63,9 @@ gcc --version make --version rpmbuild --version
 
 从官网或官方发布仓库下载好 `openvswitch-3.7.1.tar.gz` 后，放置于工作目录（如 `/root`）：
 ```bash
-cd /root tar -xzf openvswitch-3.7.1.tar.gz cd /root/openvswitch-3.7.1
+cd /root
+
+tar -xzf openvswitch-3.7.1.tar.gz cd /root/openvswitch-3.7.1
 ```
 
 ### 提取并生成 SPEC 文件
@@ -78,7 +88,7 @@ dnf builddep -y /tmp/ovs.spec
 
 指定标准系统目录前缀进行配置，同时检查 Python3 环境绑定：
 ```bash
-./configure \     --prefix=/usr \     --sysconfdir=/etc \     --localstatedir=/var
+./configure	--prefix=/usr --sysconfdir=/etc --localstatedir=/var
 ```
 确认 Makefile 中绑定正确的 Python3 解释器路径 
 ```bash
@@ -92,7 +102,7 @@ grep '^PYTHON3[[:space:]]*=' Makefile
 # 预编译核心二进制 
 make -j"$(nproc)" 
 # 构建 Fedora/RHEL 系列 RPM 包（跳过单元测试） 
-make rpm-fedora RPMBUILD_OPT="--without check"`
+make rpm-fedora RPMBUILD_OPT="--without check"
 ```
 构建成功后，生成的 RPM 文件通常位于源码目录下的 `rpm/rpmbuild/RPMS/`：
 ```bash
@@ -111,10 +121,14 @@ PACKAGE_DIR="openvswitch-3.7.1-1.el8.x86_64-${KERNEL_VER}"
 mkdir -p ~/"${PACKAGE_DIR}" 
 
 # 收集所有架构及平台通用 RPM 
-cp /root/openvswitch-3.7.1/rpm/rpmbuild/RPMS/x86_64/* ~/"${PACKAGE_DIR}/" cp /root/openvswitch-3.7.1/rpm/rpmbuild/RPMS/noarch/* ~/"${PACKAGE_DIR}/" 
+cp /root/openvswitch-3.7.1/rpm/rpmbuild/RPMS/x86_64/* ~/"${PACKAGE_DIR}/" 
+
+cp /root/openvswitch-3.7.1/rpm/rpmbuild/RPMS/noarch/* ~/"${PACKAGE_DIR}/" 
+
 
 # 打包归档为 tar.gz 
-cd ~ tar -zcvf "${PACKAGE_DIR}.tar.gz" "${PACKAGE_DIR}/"`
+cd ~ 
+tar -zcvf "${PACKAGE_DIR}.tar.gz" "${PACKAGE_DIR}/"
 ```
 ------
 
