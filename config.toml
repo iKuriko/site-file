@@ -36,8 +36,8 @@ footnoteReturnLinkContents = "↩"
 # 是否启用 Git 版本信息
 enableGitInfo = true
 
-# 是否生成 robots.txt 文件
-enableRobotsTXT = true
+# 是否生成 robots.txt 文件（关闭后使用 static/robots.txt，以便声明 Sitemap）
+enableRobotsTXT = false
 
 # 每一分页的文章数（仅对「文章摘要」首页布局有效）
 paginate = 5
