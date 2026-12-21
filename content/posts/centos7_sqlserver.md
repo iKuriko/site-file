@@ -9,7 +9,13 @@ tags:
 description: 在CentoOS上安装sqlserver，首先下载微软官方提供的在线yum源，安装mssql-server软件包，然后根据需要安装sqlserver的命令行工具或远程客户端进行连接
 ---
 
+> **适用场景与环境**
+>
+> 在 CentOS 7 上安装 SQL Server（历史版本环境）。CentOS 7 已停止维护，本文仅作留存参考，新环境建议选用受支持的发行版。
 
+> **⚠️ 操作风险**
+>
+> 文末卸载步骤中的 `rm -rf /var/opt/mssql/` 会**永久删除所有数据库文件且不可恢复**。执行前请确认已备份需要保留的数据。
 
 OS必须条件  
 
@@ -151,7 +157,9 @@ sqlcmd -S localhost -U SA -Q 'select @@VERSION'
 yum remove mssql-server
 ```
 
-移除包并不会删除生成的数据库文件。 需要手动删除
+移除包并不会删除生成的数据库文件。需要手动删除。
+
+> **⚠️ 以下操作会永久删除全部数据库文件。若数据还需要保留，请先备份 `/var/opt/mssql/` 后再执行。**
 
 ```bash
 rm -rf /var/opt/mssql/
