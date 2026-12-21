@@ -39,10 +39,12 @@ window.addEventListener("DOMContentLoaded", event => {
 
     function expandQuery(term) {
         if (!term) return term;
+        // Use AND semantics for Chinese bigrams so all parts must match,
+        // avoiding overly broad results from Lunr's default OR behavior.
         return term.trim().toLowerCase().replace(/[\u4e00-\u9fff]+/g, seg => {
-            if (seg.length === 1) return seg + "*";
+            if (seg.length === 1) return "+" + seg;
             const grams = [];
-            for (let i = 0; i < seg.length - 1; i++) grams.push(seg.slice(i, i + 2) + "*");
+            for (let i = 0; i < seg.length - 1; i++) grams.push("+" + seg.slice(i, i + 2));
             return grams.join(" ");
         });
     }
