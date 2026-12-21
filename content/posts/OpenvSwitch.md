@@ -42,6 +42,8 @@ DB Schema 8.3.0
 
 
 
+如果需要从源码构建 RPM，可参考 [Rocky Linux 8.10 打包 Open vSwitch 3.7.1]({{< relref "posts/rocky8_pkt_for_ovs.md" >}})；CentOS 8.4 与 OVS 2.16.1 的历史构建过程见 [RHEL 8 打包 Open vSwitch]({{< relref "posts/rhel8_pkt_for_ovs.md" >}})。
+
 ## 常用命令
 
 添加|删除 网桥

@@ -25,6 +25,8 @@ uname -r
 
 Ovs软件包版本：openvswitch-2.16.1.tar.gz
 
+本文保留 CentOS 8.4 与 OVS 2.16.1 的历史构建记录；如果目标是 Rocky Linux 8.10 与 OVS 3.7.1，请参考 [Rocky Linux 8.10 打包 Open vSwitch 3.7.1 RPM]({{< relref "posts/rocky8_pkt_for_ovs.md" >}})。
+
 ```bash
 wget https://www.openvswitch.org/releases/openvswitch-2.16.1.tar.gz
 ```
@@ -198,6 +200,8 @@ systemctl start openvswitch
 ```bash
 systemctl enable openvswitch
 ```
+
+安装后的网桥、端口和流表操作见 [Open vSwitch 虚拟交换机配置]({{< relref "posts/openvswitch.md" >}})。
 
 ---
 

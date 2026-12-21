@@ -231,6 +231,8 @@ ip link set dev br-verh1 up
 
 另一种解决方案是使用 openvswitch 而不是旧的 Linux bridge。配置与 Linux bridge 相同
 
+如果需要更完整的 OVS 操作参考，可查看 [Open vSwitch 网桥、端口和流表配置]({{< relref "posts/openvswitch.md" >}})。
+
 <img src="/images/ns/ns3.png" alt="两个网络命名空间通过两对 veth 设备接入 Open vSwitch" width="535" height="293" loading="lazy">
 
 使用 ovs 和 2 个 veth pair 连接 namespaces

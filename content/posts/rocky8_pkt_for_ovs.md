@@ -171,6 +171,8 @@ ovs-vsctl show
 c6168e21-5a52-4f32-84da-570a9dd37a54     
 ovs_version: "3.7.1"
 ```
+服务启动后，网桥、端口和流表的基本操作可继续参考 [Open vSwitch 虚拟交换机配置]({{< relref "posts/openvswitch.md" >}})。该文基于较早版本，执行前请核对当前版本的命令行为。
+
 ------
 
 ## 踩坑与经验总结 (Caveats)
