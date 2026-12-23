@@ -159,6 +159,12 @@ window.addEventListener("DOMContentLoaded", event => {
         try {
             let results = index.search(expandQuery(term));
 
+            // Fallback to prefix matching only when an exact ASCII word has no hits.
+            const cleanTerm = term.trim().toLowerCase();
+            if (results.length === 0 && /^[a-z0-9]{3,}$/.test(cleanTerm)) {
+                results = index.search(cleanTerm + "*");
+            }
+
             let target = document.querySelector(".main-inner") || document.querySelector("main.home");
             let replaced = [];
             while (target.firstChild) {
